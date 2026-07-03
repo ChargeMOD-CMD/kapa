@@ -6,8 +6,10 @@ import { courses } from '@/data/courses';
 import { aboutContent } from '@/data/siteContent';
 import { galleryItems } from '@/data/gallery';
 
-import kapaVid from '@/assets/kapa_vid.mp4';
-import vaaniVid from '@/assets/Vaani-final-kapa.mp4';
+// ── Video URLs (hosted on Cloudinary CDN) ────────────
+// To update: upload your MP4s to https://cloudinary.com (free) and paste the URLs here
+const VIDEO_HERO = 'https://res.cloudinary.com/chargemoddcmd/video/upload/v1/kapa/Vaani-final-kapa.mp4';
+const VIDEO_SHOWREEL = 'https://res.cloudinary.com/chargemoddcmd/video/upload/v1/kapa/kapa_vid.mp4';
 
 /* ─── Image constants ─────────────────────────────── */
 const KAPA_IMG = {
@@ -125,7 +127,7 @@ const HeroSection: React.FC = () => {
             transform: 'scale(1.12)',
           }}
         >
-          <source src={vaaniVid} type="video/mp4" />
+          <source src={VIDEO_HERO} type="video/mp4" />
         </video>
 
         {/* Gradient overlays */}
@@ -291,7 +293,7 @@ const ShowreelSection: React.FC = () => {
                 zIndex: 10,
               }}
             >
-              <source src={kapaVid} type="video/mp4" />
+              <source src={VIDEO_SHOWREEL} type="video/mp4" />
             </video>
           </div>
           <div style={{ marginTop: '1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1rem' }}>

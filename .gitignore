@@ -2,6 +2,11 @@
 node_modules/
 npm-debug.log*
 
+# Large media files (host on CDN instead)
+src/assets/*.mp4
+src/assets/*.mov
+src/assets/*.webm
+
 # Build output
 dist/
 dist-ssr/
