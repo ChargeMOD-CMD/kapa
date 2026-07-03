@@ -24,19 +24,6 @@ const FadeUp: React.FC<{ children: React.ReactNode; delay?: number; style?: Reac
   );
 };
 
-/* ─── Section label ───────────────────────────────── */
-const SectionLabel: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <div style={{
-    fontFamily: 'Space Mono, monospace',
-    fontSize: '0.62rem', letterSpacing: '0.28em',
-    color: 'var(--accent)', textTransform: 'uppercase', marginBottom: '1.25rem',
-    display: 'flex', alignItems: 'center', gap: '0.75rem',
-  }}>
-    <span style={{ width: '24px', height: '1px', background: 'rgba(var(--accent-rgb),0.5)', display: 'inline-block' }} />
-    {children}
-  </div>
-);
-
 const CoursesPage: React.FC = () => {
   const [filter, setFilter] = useState<Filter>('all');
   const filtered = filter === 'all' ? courses : courses.filter((c) => c.category === filter);

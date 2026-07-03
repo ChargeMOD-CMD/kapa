@@ -166,8 +166,8 @@ const ContactPage: React.FC = () => {
                     <div>
                       <div style={{ fontFamily: 'Space Mono, monospace', fontSize: '0.65rem', color: 'var(--accent)', letterSpacing: '0.15em', textTransform: 'uppercase', marginBottom: '0.5rem' }}>Location</div>
                       <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.95rem', color: 'var(--text-secondary)', lineHeight: 1.6, fontWeight: 300, marginBottom: '1rem' }}>
-                        {siteContent.contact.address.line1}<br />
-                        {siteContent.contact.address.line2}
+                        {siteContent.contact.address?.line1}<br />
+                        {siteContent.contact.address?.line2}
                       </p>
                       <a href="https://maps.app.goo.gl/kapa" target="_blank" rel="noopener noreferrer" style={{ fontFamily: 'Space Mono, monospace', fontSize: '0.65rem', color: 'rgba(var(--text-primary-rgb),0.5)', textDecoration: 'none', textTransform: 'uppercase', letterSpacing: '0.1em', borderBottom: '1px solid rgba(var(--text-primary-rgb),0.2)', paddingBottom: '2px', transition: 'all 0.25s' }} onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = 'var(--accent)'; (e.currentTarget as HTMLElement).style.borderColor = 'rgba(var(--accent-rgb),0.5)'; }} onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = 'rgba(var(--text-primary-rgb),0.5)'; (e.currentTarget as HTMLElement).style.borderColor = 'rgba(var(--text-primary-rgb),0.2)'; }}>Get Directions</a>
                     </div>
@@ -181,7 +181,7 @@ const ContactPage: React.FC = () => {
                     <div>
                       <div style={{ fontFamily: 'Space Mono, monospace', fontSize: '0.65rem', color: 'var(--accent)', letterSpacing: '0.15em', textTransform: 'uppercase', marginBottom: '0.5rem' }}>Phone</div>
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-                        {siteContent.contact.phone.map((p, i) => (
+                        {siteContent.contact.phone?.map((p, i) => (
                           <a key={i} href={`tel:${p.replace(/\s/g, '')}`} style={{ fontFamily: 'Inter, sans-serif', fontSize: '1rem', color: 'var(--text-primary)', textDecoration: 'none', transition: 'color 0.25s' }} onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = 'var(--accent)'} onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = 'var(--text-primary)'}>{p}</a>
                         ))}
                       </div>
