@@ -5,7 +5,7 @@ import { studentWorks } from '@/data/studentWorks';
 import { GalleryLightbox } from '@/components/media/GalleryLightbox';
 import { MasonryGallery } from '@/components/ui/MasonryGallery';
 import type { GalleryItem } from '@/types';
-import { ArrowLeft, ChevronDown } from 'lucide-react';
+
 
 /* ─── FadeUp wrapper ──────────────────────────────── */
 const FadeUp: React.FC<{ children: React.ReactNode; delay?: number; style?: React.CSSProperties }> = ({ children, delay = 0, style }) => {

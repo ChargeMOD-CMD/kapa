@@ -20,6 +20,8 @@ const FadeUp: React.FC<{ children: React.ReactNode; delay?: number; style?: Reac
       {children}
     </motion.div>
   );
+};
+
 const GalleryPage: React.FC = () => {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
