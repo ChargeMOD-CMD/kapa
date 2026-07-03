@@ -1,0 +1,203 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Inter:wght@100..900&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+
+/* ── Design Tokens ─────────────────────────────────── */
+:root {
+  /* Default Dark Mode (Night) */
+  --bg-primary: #03030a;
+  --bg-secondary: #060609;
+  --bg-tertiary: #0d0c12;
+  
+  --text-primary: #F4F2EE;
+  --text-secondary: #9E9B96;
+  --text-tertiary: #5A5856;
+  
+  --border-primary: rgba(244,242,238,0.1);
+  --border-secondary: rgba(212,168,67,0.15);
+  
+  --accent: #D4A843;
+  --accent-bright: #F0C84A;
+  
+  --accent-rgb: 212, 168, 67;
+  --text-primary-rgb: 244, 242, 238;
+  --bg-primary-rgb: 3, 3, 10;
+  
+  --overlay: rgba(6,6,9,0.7);
+  --invert-filter: invert(0);
+}
+
+[data-theme='light'] {
+  /* Light Mode (Day) */
+  --bg-primary: #FDFCFB;
+  --bg-secondary: #F4F2EE;
+  --bg-tertiary: #EAE8E4;
+  
+  --text-primary: #060609;
+  --text-secondary: #3A3836;
+  --text-tertiary: #7A7876;
+  
+  --border-primary: rgba(6,6,9,0.1);
+  --border-secondary: rgba(194,146,46,0.3);
+  
+  --accent: #C2922E; /* slightly darker for better contrast */
+  --accent-bright: #D4A843;
+  
+  --accent-rgb: 194, 146, 46;
+  --text-primary-rgb: 6, 6, 9;
+  --bg-primary-rgb: 253, 252, 251;
+  
+  --overlay: rgba(253,252,251,0.7);
+  --invert-filter: invert(1);
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* ── Typography Utilities ──────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  font-family: 'Barlow Condensed', sans-serif;
+  text-transform: uppercase;
+}
+
+/* ── Grid/Layout Utilities ─────────────────────────── */
+.container-cinema {
+  width: 90%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* ── UI Components & Animations ────────────────────── */
+.hero-scan-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100px;
+  background: linear-gradient(to bottom, transparent, rgba(var(--accent-rgb), 0.1) 50%, transparent);
+  animation: scan-vertical 8s linear infinite;
+  pointer-events: none;
+  z-index: 5;
+}
+
+@keyframes scan-vertical {
+  0% { transform: translateY(-100%); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(100vh); opacity: 0; }
+}
+
+.pulse-bracket {
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  border: 1px solid rgba(var(--accent-rgb), 0.3);
+  pointer-events: none;
+  transition: border-color 0.3s;
+}
+
+.pulse-bracket--tl { top: 0; left: 0; border-right: none; border-bottom: none; }
+.pulse-bracket--tr { top: 0; right: 0; border-left: none; border-bottom: none; }
+.pulse-bracket--bl { bottom: 0; left: 0; border-right: none; border-top: none; }
+.pulse-bracket--br { bottom: 0; right: 0; border-left: none; border-top: none; }
+
+.rec-dot {
+  width: 8px;
+  height: 8px;
+  background: #C8102E;
+  border-radius: 50%;
+  animation: rec-blink 1.5s ease-in-out infinite;
+}
+
+@keyframes rec-blink {
+  0%, 100% { opacity: 1; box-shadow: 0 0 8px rgba(200,16,46,0.6); }
+  50% { opacity: 0.3; box-shadow: none; }
+}
+
+/* ── Custom Shimmer Text ───────────────────────────── */
+.text-shimmer {
+  background: linear-gradient(135deg, var(--accent-bright) 20%, var(--text-primary) 40%, var(--accent-bright) 60%);
+  background-size: 200% auto;
+  color: #000;
+  background-clip: text;
+  text-fill-color: transparent;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 5s linear infinite;
+}
+
+@keyframes shimmer {
+  to { background-position: 200% center; }
+}
+
+@keyframes float-dot {
+  0% { transform: translateY(0) scale(1); opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateY(-200px) scale(0.5); opacity: 0; }
+}
+
+@keyframes counter-glow {
+  0%, 100% { color: rgba(var(--accent-rgb), 0.05); text-shadow: 0 0 20px rgba(var(--accent-rgb), 0); }
+  50% { color: rgba(var(--accent-rgb), 0.1); text-shadow: 0 0 40px rgba(var(--accent-rgb), 0.15); }
+}
+
+.tech-grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(var(--text-primary-rgb), 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--text-primary-rgb), 0.02) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+
+/* Base custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(var(--accent-rgb), 0.3);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(var(--accent-rgb), 0.5);
+}
+
+/* Course Flip Cards */
+.flip-card {
+  background-color: transparent;
+  perspective: 1000px;
+  cursor: pointer;
+}
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: left;
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
+}
+.flip-card:hover .flip-card-inner {
+  transform: rotateY(180deg);
+}
+.flip-card-front, .flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border: 1px solid var(--border-primary);
+}
+.flip-card-back {
+  background-color: var(--bg-tertiary);
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+}
