@@ -8,7 +8,6 @@ const __dirname = fileURLToPath(new URL('.', import.meta.url));
 
 
 export default defineConfig({
-  base: '/kapa/',
   plugins: [
     react(),
     tailwindcss(),
